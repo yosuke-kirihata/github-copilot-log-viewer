@@ -1,11 +1,36 @@
 {
   "compilerOptions": {
-    "target": "ESNext",
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
+    "skipLibCheck": true,
     "moduleResolution": "bundler",
-    "strict": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
     "jsx": "react-jsx",
-    "jsxImportSource": "hono/jsx",
-    "lib": ["ESNext"]
-  }
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"],
+  "exclude": [
+    "src/server.tsx",
+    "src/shared/layout.tsx",
+    "src/shared/icons.tsx",
+    "src/features/workspaces/view.tsx",
+    "src/features/workspaces/scanner.ts",
+    "src/features/sessions/sidebar.tsx",
+    "src/features/sessions/view.tsx",
+    "src/features/sessions/scanner.ts",
+    "src/features/sessions/parsers/jsonl.ts",
+    "src/features/chat/view.tsx",
+    "src/features/sessions/parsers/jsonl.test.ts",
+    "src/features/sessions/parsers/response.test.ts",
+    "src/shared/markdown.test.ts"
+  ],
+  "references": [{ "path": "./tsconfig.node.json" }]
 }

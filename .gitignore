@@ -4,6 +4,10 @@ node_modules/
 # Bun
 bun.lock
 
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
 # Build output
 dist/
 out/
