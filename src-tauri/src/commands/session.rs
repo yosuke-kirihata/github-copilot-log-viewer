@@ -4,7 +4,6 @@ use std::path::Path;
 use tauri::State;
 
 use crate::AppState;
-use super::workspace::read_workspace_folder;
 
 const BLOCKED_KEYS: &[&str] = &["__proto__", "constructor", "prototype"];
 const MAX_FILE_SIZE: u64 = 50 * 1024 * 1024; // 50 MB
