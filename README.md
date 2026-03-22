@@ -1,4 +1,6 @@
-# Copilot Logs Viewer
+# GitHub Copilot Logs Viewer
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 VSCode の GitHub Copilot チャットセッション履歴を閲覧するデスクトップアプリ。
 
