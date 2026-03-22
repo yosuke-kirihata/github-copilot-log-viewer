@@ -27,10 +27,7 @@
     "src/features/sessions/view.tsx",
     "src/features/sessions/scanner.ts",
     "src/features/sessions/parsers/jsonl.ts",
-    "src/features/chat/view.tsx",
-    "src/features/sessions/parsers/jsonl.test.ts",
-    "src/features/sessions/parsers/response.test.ts",
-    "src/shared/markdown.test.ts"
+    "src/features/chat/view.tsx"
   ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

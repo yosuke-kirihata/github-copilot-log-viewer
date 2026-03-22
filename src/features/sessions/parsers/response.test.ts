@@ -1,6 +1,6 @@
-import { describe, expect, it } from "bun:test";
-import { extractTextAndTools } from "./response.ts";
-import type { RawResponseItem } from "../types.ts";
+import { describe, expect, it } from "vitest";
+import { extractTextAndTools } from "./response";
+import type { RawResponseItem } from "../types";
 
 describe("extractTextAndTools()", () => {
   it("空配列は空のテキストとツール呼び出しを返す", () => {

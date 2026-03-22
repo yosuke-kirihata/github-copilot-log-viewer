@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 
 // applyPatch は内部関数のためテスト用に再実装（型定義共有）
 type State = Record<string, unknown>;

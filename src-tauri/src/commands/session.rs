@@ -6,6 +6,7 @@ use tauri::State;
 use crate::AppState;
 
 const BLOCKED_KEYS: &[&str] = &["__proto__", "constructor", "prototype"];
+const MAX_ARRAY_INDEX: usize = 100_000;
 const MAX_FILE_SIZE: u64 = 50 * 1024 * 1024; // 50 MB
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -384,6 +385,9 @@ fn set_at_path(node: &mut Value, path: &[Value], value: Value) {
             }
             Value::Number(n) => {
                 let idx = n.as_u64().unwrap_or(0) as usize;
+                if idx > MAX_ARRAY_INDEX {
+                    return;
+                }
                 if let Some(arr) = node.as_array_mut() {
                     while arr.len() <= idx {
                         arr.push(Value::Null);
@@ -424,9 +428,20 @@ fn set_at_path(node: &mut Value, path: &[Value], value: Value) {
         }
         Value::Number(n) => {
             let idx = n.as_u64().unwrap_or(0) as usize;
+            if idx > MAX_ARRAY_INDEX {
+                return;
+            }
             if let Some(arr) = node.as_array_mut() {
                 while arr.len() <= idx {
                     arr.push(Value::Null);
+                }
+                if arr[idx].is_null() {
+                    let next_is_num = rest.first().map_or(false, |v| v.is_number());
+                    arr[idx] = if next_is_num {
+                        Value::Array(Vec::new())
+                    } else {
+                        Value::Object(serde_json::Map::new())
+                    };
                 }
                 set_at_path(&mut arr[idx], rest, value);
             }
@@ -802,3 +817,8 @@ fn extract_text_and_tools(items: &[Value]) -> (String, Vec<ToolCall>) {
 
     (text_parts.join(""), tool_calls)
 }
+
+#[cfg(test)]
+#[path = "session_tests.rs"]
+mod tests;
+

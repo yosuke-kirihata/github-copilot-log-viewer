@@ -1,5 +1,5 @@
-import { describe, expect, it } from "bun:test";
-import { md } from "./markdown.ts";
+import { describe, expect, it } from "vitest";
+import { md } from "./markdown";
 
 describe("md()", () => {
   it("空文字列はそのまま返す", () => {
