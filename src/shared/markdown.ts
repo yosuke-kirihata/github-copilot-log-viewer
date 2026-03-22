@@ -14,12 +14,18 @@ export function md(text: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-  // 2. Markdown 変換（以降は自前の HTML タグのみを注入する）
-
+  // 2. コードブロックをプレースホルダーに退避（後続の変換ルールが中身を誤処理しないよう保護）
+  const codeBlocks: string[] = [];
   s = s.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
-    return `<pre><code class="lang-${lang}">${code}</code></pre>`;
+    const idx = codeBlocks.length;
+    codeBlocks.push(`<pre><code class="lang-${lang}">${code}</code></pre>`);
+    return `\x00CODE${idx}\x00`;
   });
-  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/`([^`]+)`/g, (_, code) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(`<code>${code}</code>`);
+    return `\x00CODE${idx}\x00`;
+  });
   s = s.replace(/^### (.+)$/gm, "<h3>$1</h3>");
   s = s.replace(/^## (.+)$/gm, "<h2>$1</h2>");
   s = s.replace(/^# (.+)$/gm, "<h1>$1</h1>");
@@ -40,6 +46,9 @@ export function md(text: string): string {
       if (/^<(h[1-6]|pre|ul|ol|li|blockquote)/.test(para.trim())) return para;
       return `<p>${para.replace(/\n/g, "<br>")}</p>`;
     }).join("\n");
+
+  // 3. コードブロックのプレースホルダーを復元
+  s = s.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeBlocks[Number(i)]);
 
   return s;
 }

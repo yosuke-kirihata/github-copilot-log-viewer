@@ -43,24 +43,29 @@ export default function WorkspacePage() {
     (location.state as { folder?: string } | null)?.folder ?? "",
   );
   const [loading, setLoading] = useState(true);
+  const [sessionError, setSessionError] = useState<string | null>(null);
 
   useEffect(() => {
     setSessions([]);
+    setSessionError(null);
     setLoading(true);
 
     listSessions(wsId)
       .then(setSessions)
-      .catch((e) => console.error("[WorkspacePage] listSessions:", e))
+      .catch(() => setSessionError("セッション一覧の読み込みに失敗しました。"))
       .finally(() => setLoading(false));
 
+    // folder は router state から渡されるため、未取得の場合のみフォールバックとして取得する
+    // wsId が変わったとき folder も location.state 経由で更新されるため、依存配列への追加は不要
     if (!folder) {
       getWorkspaceFolder(wsId)
         .then(setFolder)
         .catch(() => setFolder(wsId));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wsId]);
 
-  // Derive active session ID from the current URL path
+  // 現在の URL パスからアクティブなセッション ID を取得する
   const pathParts = location.pathname.split("/");
   const sessionIdx = pathParts.indexOf("session");
   const activeSessionId =
@@ -80,6 +85,10 @@ export default function WorkspacePage() {
       {loading ? (
         <div className="flex-1 flex items-center justify-center">
           <p className="text-sm text-gray-400">Loading sessions…</p>
+        </div>
+      ) : sessionError ? (
+        <div className="flex-1 flex items-center justify-center">
+          <p className="text-sm text-red-500">{sessionError}</p>
         </div>
       ) : (
         <Routes>

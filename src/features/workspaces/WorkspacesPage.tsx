@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { CenteredLayout } from "../../components/Layout";
 import { IconFolder } from "../../components/Icons";
 import type { WorkspaceInfo } from "./types";
-import { listWorkspaces } from "../../services/workspace";
+import { listWorkspaces, getCachedWorkspaces } from "../../services/workspace";
 import { formatDate } from "../../shared/utils";
 
 function projectName(folder: string): string {
@@ -11,14 +11,15 @@ function projectName(folder: string): string {
 }
 
 export default function WorkspacesPage() {
-  const [workspaces, setWorkspaces] = useState<WorkspaceInfo[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cached = getCachedWorkspaces();
+  const [workspaces, setWorkspaces] = useState<WorkspaceInfo[]>(cached ?? []);
+  const [loading, setLoading] = useState(cached === null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     listWorkspaces()
       .then(setWorkspaces)
-      .catch((e) => setError(String(e)))
+      .catch(() => setError("ワークスペース一覧の読み込みに失敗しました。アプリを再起動してください。"))
       .finally(() => setLoading(false));
   }, []);
 
